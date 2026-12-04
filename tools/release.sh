@@ -5,7 +5,7 @@
 # Build Solvor for release and package it as a .dmg.
 #   tools/release.sh                       # Release build, ad-hoc signed (runs on the Mac that built it), build/Solvor-<version>.dmg
 #   SIGN_IDENTITY="Developer ID Application: Name (TEAMID)" tools/release.sh --sign
-#   ... --sign --notarize                  # also notarize and staple (needs the notary credentials below)
+#   ... --sign --notarize                  # also notarize and staple the app, then the dmg (needs the notary credentials below)
 #
 # Notarization credentials, one of:
 #   NOTARY_PROFILE=name                    a keychain profile made once with `xcrun notarytool store-credentials`
@@ -47,6 +47,16 @@ if (( SIGN )); then
 else
   # ad-hoc, but with the same entitlements and identifier as a real release, so a local dmg behaves like the signed one
   codesign --force --sign - --entitlements Resources/Solvor.entitlements "$APP"
+fi
+
+# Notarize and staple the .app itself before it is copied anywhere, so a first launch works offline.
+if (( NOTARIZE )); then
+  ZIPDIR="$(mktemp -d)"
+  ditto -c -k --keepParent "$APP" "$ZIPDIR/Solvor.zip"
+  xcrun notarytool submit "$ZIPDIR/Solvor.zip" "${NOTARY_ARGS[@]}" --wait
+  rm -rf "$ZIPDIR"
+  xcrun stapler staple "$APP"
+  xcrun stapler validate "$APP"
 fi
 
 STAGE="$(mktemp -d)"; trap 'rm -rf "$STAGE"' EXIT
