@@ -36,6 +36,8 @@ make dmg                                # Release build, ad-hoc signed: runs on 
 make release SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" NOTARY_PROFILE=name   # signed and notarized (needs the credentials)
 ```
 
+With `--notarize`, `tools/release.sh` first notarizes `Solvor.app` on its own and staples and validates its ticket, so a first launch works offline; it then builds the dmg from that app and notarizes and staples the dmg. That is two notary submissions per release. After a signed release, run `xcrun stapler validate` on the app inside the dmg as well as on the dmg.
+
 `tools/release.sh` applies `Resources/Solvor.entitlements` (Apple Events, to read a browser tab; the microphone, for Talk to Solvor) with the hardened runtime when signing.
 
 ## Homebrew
