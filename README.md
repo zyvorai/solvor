@@ -14,7 +14,7 @@
   <a href="https://github.com/zyvorai/solvor/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/zyvorai/solvor/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="macOS 26" src="https://img.shields.io/badge/macOS-26-blue">
   <img alt="Swift 5.10" src="https://img.shields.io/badge/Swift-5.10-orange">
-  <img alt="License Zyvor Production 1.0" src="https://img.shields.io/badge/License-Zyvor_Production_1.0-1d1d1f">
+  <img alt="Licence Zyvor Production 2.0" src="https://img.shields.io/badge/Licence-Zyvor_Production_2.0-1d1d1f">
 </p>
 
 <p align="center">
@@ -72,6 +72,24 @@ flowchart LR
 - **Be precise about the guarantee.** The evidence class is `software-test`: the cell has no network, and the result reports 0
   outbound connections, but whoever operates the host could still read a cell's memory. Solvor says so in Settings and on every result.
 
+## Install
+
+Needs **macOS 26** or newer.
+
+1. Download `Solvor-<version>.dmg` and its `.sha256` file from the [releases page](https://github.com/zyvorai/solvor/releases) into one folder and check it: `shasum -a 256 -c Solvor-*.dmg.sha256`.
+2. Open the `.dmg` and drag **Solvor** to **Applications**, then open it.
+
+To upgrade, quit Solvor and replace the app in Applications.
+
+## Uninstall
+
+1. In **Settings**, turn **Open at login** off and press **Forget the token** (shown while connected).
+2. Quit Solvor and delete it from Applications.
+3. Delete its data: `rm -rf ~/Library/Application\ Support/Solvor` and `defaults delete dev.zyvor.solvor`.
+4. Remove what is left in the Keychain: `security delete-generic-password -s dev.zyvor.keep.token` (only if you skipped step 1) and, if you ever opened **Approvals**, `security delete-generic-password -s dev.zyvor.keep.approval-key`.
+
+Reports saved next to watched files (`name.keep.md`) are yours and are left in place.
+
 ## Quick start
 
 You need a Keep host ([zyvorai/fabric](https://github.com/zyvorai/fabric), on a Linux machine with FluxVM) and a scoped **user token**
@@ -113,7 +131,7 @@ Built but **not verified** here, because each needs your permission or your hard
 macOS Automation permission and the browser's "Allow JavaScript from Apple Events"), Siri and Shortcuts registration, the microphone,
 Speech and Translation, the Services entry, the `keep://` URL scheme, and approving a waiting request.
 
-Not included: a signed, notarized or App Store build (it is ad-hoc signed and runs on the Mac that built it), a push relay (approvals are
+Not included: an App Store build (builds from source are ad-hoc signed and run on the Mac that built them), a push relay (approvals are
 polled every 20 s while the app runs), a Share-sheet extension, and Firefox email reading (Firefox has no scripting interface).
 
 ## Where this lives

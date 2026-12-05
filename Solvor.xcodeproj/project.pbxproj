@@ -28,6 +28,7 @@
 		C637062174A9079B5A9584E3 /* BrowserReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2D9F209AA6B51BDAD3E4D04 /* BrowserReader.swift */; };
 		CBE2CB6EE14C12BD635F304E /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F56A7FFC6E3EF39554B789B /* WelcomeView.swift */; };
 		D8B19AE86C25D4A17E31AB47 /* FolderWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 025A6C0620C82F564B96515A /* FolderWatcher.swift */; };
+		E0035250FF3A21976584FD59 /* SidebarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E6F0372D71C5F7A2EED48DF /* SidebarTests.swift */; };
 		E54EBD6D2538AEC3F19CCEDF /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E479CEE05B441769F54EAB58 /* SettingsView.swift */; };
 		FB7E6F67DA68FDB2FA892B52 /* VoiceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10BFCB50C9AF1851C37E7730 /* VoiceView.swift */; };
 /* End PBXBuildFile section */
@@ -51,6 +52,7 @@
 		2995F2D171D77057D321C592 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		3500187DF3C4A1AE4FC228A6 /* ApprovalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApprovalsView.swift; sourceTree = "<group>"; };
 		68A53985133A752408370771 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
+		7E6F0372D71C5F7A2EED48DF /* SidebarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarTests.swift; sourceTree = "<group>"; };
 		8F56A7FFC6E3EF39554B789B /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
 		93C673583C7CA149127EBE51 /* MarkdownTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownTests.swift; sourceTree = "<group>"; };
 		96F7B628AFAD695B7E689B20 /* WatchFoldersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchFoldersView.swift; sourceTree = "<group>"; };
@@ -154,6 +156,7 @@
 			isa = PBXGroup;
 			children = (
 				93C673583C7CA149127EBE51 /* MarkdownTests.swift */,
+				7E6F0372D71C5F7A2EED48DF /* SidebarTests.swift */,
 			);
 			path = SolvorTests;
 			sourceTree = "<group>";
@@ -294,6 +297,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4D68848577B4E702DEB45E23 /* MarkdownTests.swift in Sources */,
+				E0035250FF3A21976584FD59 /* SidebarTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
