@@ -85,7 +85,7 @@ To upgrade, quit Solvor and replace the app in Applications.
 
 1. In **Settings**, turn **Open at login** off and press **Forget the token** (shown while connected).
 2. Quit Solvor and delete it from Applications.
-3. Delete its data: `rm -rf ~/Library/Application\ Support/Solvor` and `defaults delete dev.zyvor.solvor`.
+3. Delete its data: `rm -rf ~/Library/Application\ Support/Solvor ~/Library/Caches/dev.zyvor.solvor ~/Library/HTTPStorages/dev.zyvor.solvor ~/Library/WebKit/dev.zyvor.solvor` and `defaults delete dev.zyvor.solvor`.
 4. Remove what is left in the Keychain: `security delete-generic-password -s dev.zyvor.keep.token` (only if you skipped step 1) and, if you ever opened **Approvals**, `security delete-generic-password -s dev.zyvor.keep.approval-key`.
 
 Reports saved next to watched files (`name.keep.md`) are yours and are left in place.
