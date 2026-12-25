@@ -9,6 +9,8 @@
 
 </div>
 
+<p align="center"><b>Answers from a file you would rather not upload to anyone.</b></p>
+
 <img alt="Solvor on its use-case screen: a drop area and cards for contract clauses, CSV cleanup, log triage and mailbox triage." src="docs/images/solvor-home.png" width="840">
 
 Solvor sends a file to a **Merion host you run**. The host boots a throw-away microVM with no network, reads the file there with a fixed extractor (no model is involved unless a use case says so and your host allows it), returns the summary and throws the cell away. Solvor shows the result and what the cell did.
@@ -23,15 +25,65 @@ You need macOS 26 or later, and a Merion host (Merion is the agent runtime in [z
 
 ## What you get
 
-| Feature | What it does |
-|---|---|
-| **Drop anything** | Drag a file on the window, a card, the menu bar or Finder's Services menu. Solvor suggests a use case from the file type; several files run as a batch, one cell each. |
-| **Use cases from your host** | Documents, phone exports, Mac and Windows reports, developer tools, browser exports and office sheets. Your own packs appear too. |
-| **Read an email from your browser** | Reads the front tab of Safari, Chrome, Brave, Edge or Arc on your click. You review the text first, and redaction hides one-time codes, long account numbers and tracking parameters. |
-| **Talk to it** | Speech is transcribed and translated to English on your Mac, a fixed set of commands is recognised, and Solvor asks before it acts. |
-| **Watch folders** | A rule runs each new file once and can save `name.keep.md` next to it. |
-| **Approve with Touch ID** | Approvals are signed in the Secure Enclave over the exact text the host checks. Voice, Siri and Shortcuts can never approve or deny. |
-| **History** | Every run is kept; open one, or compare two. |
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**Drop anything**
+
+Drag a file on the window, a card, the menu bar or Finder's Services menu. Solvor suggests a use case from the file type; several files run as a batch, one cell each.
+
+</td>
+<td width="33%" valign="top">
+
+**Use cases from your host**
+
+Documents, phone exports, Mac and Windows reports, developer tools, browser exports and office sheets. Your own packs appear too.
+
+</td>
+<td width="33%" valign="top">
+
+**Read an email from your browser**
+
+Reads the front tab of Safari, Chrome, Brave, Edge or Arc on your click. You review the text first, and redaction hides one-time codes, long account numbers and tracking parameters.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**Talk to it**
+
+Speech is transcribed and translated to English on your Mac, a fixed set of commands is recognised, and Solvor asks before it acts.
+
+</td>
+<td width="33%" valign="top">
+
+**Watch folders**
+
+A rule runs each new file once and can save `name.keep.md` next to it.
+
+</td>
+<td width="33%" valign="top">
+
+**Approve with Touch ID**
+
+Approvals are signed in the Secure Enclave over the exact text the host checks. Voice, Siri and Shortcuts can never approve or deny.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**History**
+
+Every run is kept; open one, or compare two.
+
+</td>
+<td width="33%"></td>
+<td width="33%"></td>
+</tr>
+</table>
 
 <table>
   <tr>
