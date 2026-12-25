@@ -14,11 +14,11 @@
 
 <img alt="Solvor on its use-case screen: a drop area and cards for contract clauses, CSV cleanup, log triage and mailbox triage." src="docs/images/solvor-home.png" width="840">
 
-Solvor sends a file to a **Keep host you run**. The host boots a throw-away microVM with no network, reads the file there with a fixed extractor (no model is involved unless a use case says so and your host allows it), returns the summary and throws the cell away. Solvor shows the result and what the cell did.
+Solvor sends a file to a **Merion host you run**. The host boots a throw-away microVM with no network, reads the file there with a fixed extractor (no model is involved unless a use case says so and your host allows it), returns the summary and throws the cell away. Solvor shows the result and what the cell did.
 
 ## Quickstart
 
-You need macOS 26 or later, and a Keep host ([zyvorai/fabric](https://github.com/zyvorai/fabric), on a Linux machine with FluxVM).
+You need macOS 26 or later, and a Merion host ([zyvorai/fabric](https://github.com/zyvorai/fabric), on a Linux machine with FluxVM).
 
 1. Download the DMG and its `.sha256` file from the [releases page](https://github.com/zyvorai/solvor/releases) into one folder and check it: `shasum -a 256 -c Solvor-*.dmg.sha256`.
 2. Open the DMG, drag **Solvor** to Applications and open it.
@@ -53,7 +53,7 @@ You need macOS 26 or later, and a Keep host ([zyvorai/fabric](https://github.com
 
 ```mermaid
 flowchart LR
-  A[Your Mac<br/>Solvor] -- file + user token --> B[Your Keep host]
+  A[Your Mac<br/>Solvor] -- file + user token --> B[Your Merion host]
   B -- boots --> C[[Sealed cell<br/>no network]]
   C -- summary + 0 outbound connections --> B
   B -- result + proof --> A
@@ -70,7 +70,7 @@ flowchart LR
 
 ## Status
 
-Verified against a real Keep host with real cells: connecting and listing, running files, batches, the watched-folder flow end to end, the
+Verified against a real Merion host with real cells: connecting and listing, running files, batches, the watched-folder flow end to end, the
 email pipeline (page text to `.eml` to a use case), and approval signing against the runtime's own test vectors.
 
 Not yet verified, because each needs a permission or hardware: reading a real logged-in webmail page (needs
@@ -84,7 +84,7 @@ Not included: an App Store build, a push relay (approvals are polled every 20 s 
 | Topic | Pages |
 |---|---|
 | Setup, token scopes and uninstall | [Using Solvor](docs/USAGE.md) |
-| Keep host | [zyvorai/fabric](https://github.com/zyvorai/fabric) |
+| Merion host | [zyvorai/fabric](https://github.com/zyvorai/fabric) |
 
 ## Support
 
