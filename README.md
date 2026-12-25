@@ -1,41 +1,39 @@
-<p align="center">
-  <img src="docs/images/solvor-icon.png" width="128" alt="Solvor">
-</p>
+<div align="center">
 
-<h1 align="center">Solvor</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/social/solvor-banner-dark.png">
+  <img src="docs/social/solvor-banner-light.png" width="840" alt="Solvor: drop a file, get answers.">
+</picture>
 
-<p align="center">
-  <b>Drop a file. Get answers. Nothing leaves the cell.</b><br>
-  A native Mac app for Keep: every file is read inside a sealed cell that has no network,<br>
-  and every result shows the proof, the number of outbound connections the cell made.
-</p>
+[![Release](https://img.shields.io/github/v/release/zyvorai/solvor?label=release&color=0071e3)](https://github.com/zyvorai/solvor/releases)
+[![License: Zyvor Production Licence v2.0](https://img.shields.io/badge/license-Zyvor_Production_Licence_v2.0-0071e3)](LICENSE)
 
-<p align="center">
-  <img alt="macOS 26" src="https://img.shields.io/badge/macOS-26-blue">
-  <img alt="Licence Zyvor Production 2.0" src="https://img.shields.io/badge/Licence-Zyvor_Production_2.0-1d1d1f">
-</p>
+[Quickstart](#quickstart) &nbsp;·&nbsp; [Documentation](#documentation) &nbsp;·&nbsp; [Website](https://zyvor.dev/solvor)
 
-<p align="center">
-  <img src="docs/images/solvor-home.png" width="860" alt="Solvor: drop a file, pick a use case">
-</p>
+</div>
 
-## Why
+<img alt="Solvor on its use-case screen: a drop area and cards for contract clauses, CSV cleanup, log triage and mailbox triage." src="docs/images/solvor-home.png" width="840">
 
-Statements, chat exports, contracts, logs, decks, receipts: the files people most want summarised are the ones they least
-want to upload to a service that keeps them. Solvor sends the file to a **Keep host you run**. The host boots a throw-away
-microVM with no network, reads the file there with a fixed extractor (no model is involved unless a use case says so and your
-host allows it), returns the summary, and throws the cell away. Solvor shows the result and what the cell did.
+Solvor sends a file to a **Keep host you run**. The host boots a throw-away microVM with no network, reads the file there with a fixed extractor (no model is involved unless a use case says so and your host allows it), returns the summary and throws the cell away. Solvor shows the result and what the cell did.
 
-## What you can do
+## Quickstart
 
-| | |
+You need macOS 26 or later, and a Keep host ([zyvorai/fabric](https://github.com/zyvorai/fabric), on a Linux machine with FluxVM).
+
+1. Download the DMG and its `.sha256` file from the [releases page](https://github.com/zyvorai/solvor/releases) into one folder and check it: `shasum -a 256 -c Solvor-*.dmg.sha256`.
+2. Open the DMG, drag **Solvor** to Applications and open it.
+3. In **Settings**, enter the host, a scoped user token and your user id, then drop a file on the window. [Token scopes and SSH tunnel](docs/USAGE.md#usage)
+
+## What you get
+
+| Feature | What it does |
 |---|---|
-| **Drop anything** | Drag a file on the window (or a card, the menu bar, Finder's Services menu). Solvor suggests the use case from the file type; several files run as one batch, one cell each. |
-| **60+ use cases** | Documents, phone exports, Mac and Windows reports, developer tools, browser exports and office sheets. The list comes from your host, so your own packs appear too. |
-| **Read an email from your browser** | One click reads the front tab of Safari, Chrome, Brave, Edge or Arc. You review and edit the text, redaction hides one-time codes, long account numbers and tracking parameters, and Solvor suggests the matching use case. |
-| **Talk to it** | Speak in your language; Speech transcribes, Apple's on-device Translation makes English, a fixed set of commands is recognised, and Solvor asks before it acts. Siri and Shortcuts can start the same actions. |
-| **Watch folders** | A rule (folder, patterns, use case) runs each new file once and can save `name.keep.md` next to it. |
-| **Approve with Touch ID** | Approvals are signed in the Secure Enclave over the exact text the host will check. Voice, Siri and Shortcuts can never approve or deny. |
+| **Drop anything** | Drag a file on the window, a card, the menu bar or Finder's Services menu. Solvor suggests a use case from the file type; several files run as a batch, one cell each. |
+| **Use cases from your host** | Documents, phone exports, Mac and Windows reports, developer tools, browser exports and office sheets. Your own packs appear too. |
+| **Read an email from your browser** | Reads the front tab of Safari, Chrome, Brave, Edge or Arc on your click. You review the text first, and redaction hides one-time codes, long account numbers and tracking parameters. |
+| **Talk to it** | Speech is transcribed and translated to English on your Mac, a fixed set of commands is recognised, and Solvor asks before it acts. |
+| **Watch folders** | A rule runs each new file once and can save `name.keep.md` next to it. |
+| **Approve with Touch ID** | Approvals are signed in the Secure Enclave over the exact text the host checks. Voice, Siri and Shortcuts can never approve or deny. |
 | **History** | Every run is kept; open one, or compare two. |
 
 <table>
@@ -70,32 +68,6 @@ flowchart LR
 - **Be precise about the guarantee.** The evidence class is `software-test`: the cell has no network, and the result reports 0
   outbound connections, but whoever operates the host could still read a cell's memory. Solvor says so in Settings and on every result.
 
-## Install
-
-Needs **macOS 26** (Tahoe) or newer.
-
-1. Download `Solvor-<version>.dmg` and its `.sha256` file from the [releases page](https://github.com/zyvorai/solvor/releases) into one folder and check it: `shasum -a 256 -c Solvor-*.dmg.sha256`.
-2. Open the `.dmg` and drag **Solvor** to **Applications**, then open it.
-
-To upgrade, quit Solvor and replace the app in Applications.
-
-## Usage
-
-You need a Keep host ([zyvorai/fabric](https://github.com/zyvorai/fabric), on a Linux machine with FluxVM) and a scoped **user token**
-(`POST /v1/user-tokens`, scopes `read run approve`), not the operator token.
-
-Open **Settings**, enter the host (for example `http://127.0.0.1:9096` through `ssh -L 9096:127.0.0.1:9096 you@host`), your token and user
-id, and connect. Then drop a file on the window and pick a use case.
-
-## Uninstall
-
-1. In **Settings**, turn **Open at login** off and press **Forget the token** (shown while connected).
-2. Quit Solvor and delete it from Applications.
-3. Delete its data: `rm -rf ~/Library/Application\ Support/Solvor ~/Library/Caches/dev.zyvor.solvor ~/Library/HTTPStorages/dev.zyvor.solvor ~/Library/WebKit/dev.zyvor.solvor` and `defaults delete dev.zyvor.solvor`.
-4. Remove what is left in the Keychain: `security delete-generic-password -s dev.zyvor.keep.token` (only if you skipped step 1) and, if you ever opened **Approvals**, `security delete-generic-password -s dev.zyvor.keep.approval-key`.
-
-Reports saved next to watched files (`name.keep.md`) are yours and are left in place.
-
 ## Status
 
 Verified against a real Keep host with real cells: connecting and listing, running files, batches, the watched-folder flow end to end, the
@@ -106,6 +78,13 @@ macOS Automation permission and the browser's "Allow JavaScript from Apple Event
 Speech and Translation, the Services entry, the `keep://` URL scheme, and approving a waiting request.
 
 Not included: an App Store build, a push relay (approvals are polled every 20 s while the app runs), a Share-sheet extension, and Firefox email reading (Firefox has no scripting interface).
+
+## Documentation
+
+| Topic | Pages |
+|---|---|
+| Setup, token scopes and uninstall | [Using Solvor](docs/USAGE.md) |
+| Keep host | [zyvorai/fabric](https://github.com/zyvorai/fabric) |
 
 ## Support
 
