@@ -15,7 +15,7 @@ Solvor sends a file to a **Merion host you run**. The host boots a throw-away mi
 
 ## Quickstart
 
-You need macOS 26 or later, and a Merion host ([zyvorai/fabric](https://github.com/zyvorai/fabric), on a Linux machine with FluxVM).
+You need macOS 26 or later, and a Merion host (Merion is the agent runtime in [zyvorai/sentra](https://github.com/zyvorai/sentra), on a Linux machine with FluxVM).
 
 1. Download the DMG and its `.sha256` file from the [releases page](https://github.com/zyvorai/solvor/releases) into one folder and check it: `shasum -a 256 -c Solvor-*.dmg.sha256`.
 2. Open the DMG, drag **Solvor** to Applications and open it.
@@ -81,7 +81,7 @@ Not included: an App Store build, a push relay (approvals are polled every 20 s 
 | Topic | Pages |
 |---|---|
 | Setup, token scopes and uninstall | [Using Solvor](docs/USAGE.md) |
-| Merion host | [zyvorai/fabric](https://github.com/zyvorai/fabric) |
+| Merion host | [zyvorai/sentra](https://github.com/zyvorai/sentra) · [Merion](https://github.com/zyvorai/sentra/blob/main/docs/merion/README.md) |
 
 ## Support
 
